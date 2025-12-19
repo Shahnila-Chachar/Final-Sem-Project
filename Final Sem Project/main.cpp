@@ -1,6 +1,5 @@
 #include<iostream>
 #include<fstream>
-#include<conio.h>
 #include <windows.h>
 #include<string>
 using namespace std;
@@ -802,6 +801,7 @@ void displaySupply() {
 
 //========================MAIN FUNCTION==========================
 int main() {
+
 	int select, funtionSelect;
 	float saleArray[50], purchaseArray[50];
 
@@ -813,17 +813,20 @@ int main() {
 	loadSuppliers();
 
 	while (true) {
+
 		system("cls");
 		golden();
 		cout << "****************************************\n";
 		cout << "*     WELCOME TO SUPERMARKET MART      *\n";
 		cout << "****************************************\n\n";
-        reset();
+		reset();
+
 		pink();
 		cout << "**************\n";
 		cout << "*  MAIN MENU *\n";
 		cout << "**************\n";
 		reset();
+
 		cout << "1. Stock Management\n";
 		cout << "2. Sales Management\n";
 		cout << "3. Purchases Management\n";
@@ -832,463 +835,456 @@ int main() {
 		cout << "6. Supply Chain Management\n";
 		cout << "7. Exit the Mart\n";
 
-		
-
-
 		cout << "Select your Choice: ";
 		cin >> select;
 
-		if (select == 7)
+		if (select == 7) {
+
 			saveItems();
 			saveSales(saleArray);
 			savePurchase(purchaseArray);
 			saveCustomers();
 			saveEmployees();
 			saveSuppliers();
+
 			cout << "All data saved. Exiting...\n";
 			break;
 		}
 
-
 		switch (select) {
-			// for stock
+
+			//================ STOCK =================
 		case 1: {
-			system("cls");
+
 			while (true) {
+
+				system("cls");
 				itemColor();
 				cout << "******************************\n";
 				cout << "*      Stock Management      *\n";
 				cout << "******************************\n\n";
 				reset();
-				pink();
-				cout << "**********\n";
-				cout << "*  MENU  *\n";
-				cout << "**********\n";
-				reset();
+
 				cout << "1. Add Record\n";
 				cout << "2. Update Record\n";
 				cout << "3. Search Record\n";
 				cout << "4. Delete Record\n";
 				cout << "5. Display Record\n";
-				cout << "6. Go back to the main menu\n";
+				cout << "6. Go back\n";
 
 				cout << "Select your Choice: ";
 				cin >> funtionSelect;
 
 				switch (funtionSelect) {
+
 				case 1: {
 					addItems();
 					break;
 				}
-
-
 
 				case 2: {
 					updateItems();
 					break;
 				}
 
-
-
 				case 3: {
 					searchItems();
 					break;
 				}
-
-
 
 				case 4: {
 					deleteItems();
 					break;
 				}
 
-
-
 				case 5: {
 					displayItems();
 					break;
 				}
 
-
-
 				case 6: {
-
 					break;
 				}
-
-
 
 				default: {
-					cout << "Invalid Choice selected...!" << endl;
+					cout << "Invalid Choice...!\n";
 					break;
 				}
+
 				}
+
 				if (funtionSelect == 6) {
 					break;
 				}
-				cout << "Press the any key to continue....." << endl;
-				_getch();
+				system("pause");
 			}
-			
+
 			break;
 		}
 
-
-
+			  //================ SALES =================
 		case 2: {
-			system("cls");
+
 			while (true) {
+
+				system("cls");
 				salesColor();
 				cout << "******************************\n";
 				cout << "*      Sales Management      *\n";
 				cout << "******************************\n\n";
 				reset();
-				pink();
-				cout << "**********\n";
-				cout << "*  MENU  *\n";
-				cout << "**********\n";
-				reset();
+
 				cout << "1. Add Record\n";
 				cout << "2. Update Record\n";
 				cout << "3. Search Record\n";
 				cout << "4. Delete Record\n";
 				cout << "5. Display Record\n";
 				cout << "6. Total Sales\n";
-				cout << "7. Go back to the main menu\n";
-				cout << "*******************************\n";
+				cout << "7. Go back\n";
 
 				cout << "Select your Choice: ";
 				cin >> funtionSelect;
 
 				switch (funtionSelect) {
+
 				case 1: {
 					addSale(saleArray);
 					break;
 				}
-
-
 
 				case 2: {
 					updateSale(saleArray);
 					break;
 				}
 
-
-
 				case 3: {
 					searchSale(saleArray);
 					break;
 				}
-
-
 
 				case 4: {
 					deleteSale(saleArray);
 					break;
 				}
 
-
-
 				case 5: {
 					displaySale(saleArray);
 					break;
 				}
-
-
 
 				case 6: {
 					totSale(saleArray);
 					break;
 				}
 
-
-
-				default: {
-					cout << "Invalid Choice selected...!" << endl;
+				case 7: {
 					break;
 				}
+
+				default: {
+					cout << "Invalid Choice...!\n";
+					break;
 				}
+
+				}
+
 				if (funtionSelect == 7) {
 					break;
 				}
-			    cout << "Press the any key to continue....." << endl;
-				_getch();
+				system("pause");
 			}
-			break;
 
+			break;
 		}
 
-
+			  //================ PURCHASE =================
 		case 3: {
-			system("cls");
+
 			while (true) {
+
+				system("cls");
 				purchaseColor();
 				cout << "************************************\n";
 				cout << "*      Purchases Management        *\n";
 				cout << "************************************\n\n";
 				reset();
-				pink();
-				cout << "**********\n";
-				cout << "*  MENU  *\n";
-				cout << "**********\n";
-				reset();
+
 				cout << "1. Add Record\n";
 				cout << "2. Update Record\n";
 				cout << "3. Search Record\n";
 				cout << "4. Delete Record\n";
 				cout << "5. Display Record\n";
 				cout << "6. Total Purchase\n";
-				cout << "7. Go back to the main menu\n";
-				cout << "**************************************\n";
+				cout << "7. Go back\n";
 
 				cout << "Select your Choice: ";
 				cin >> funtionSelect;
 
 				switch (funtionSelect) {
+
 				case 1: {
 					addPurchase(purchaseArray);
 					break;
 				}
-
-
 
 				case 2: {
 					updatePurchase(purchaseArray);
 					break;
 				}
 
-
-
 				case 3: {
 					searchPurchase(purchaseArray);
 					break;
 				}
-
-
 
 				case 4: {
 					deletePurchase(purchaseArray);
 					break;
 				}
 
-
-
 				case 5: {
 					displayPurchase(purchaseArray);
 					break;
 				}
-
-
 
 				case 6: {
 					totPurchase(purchaseArray);
 					break;
 				}
 
-
+				case 7: {
+					break;
+				}
 
 				default: {
-					cout << "Invalid Choice selected...!" << endl;
+					cout << "Invalid Choice...!\n";
+					break;
 				}
+
 				}
+
 				if (funtionSelect == 7) {
 					break;
 				}
-				cout << "Press the any key to continue....." << endl;
-				_getch();
+				system("pause");
 			}
-			break;
 
+			break;
 		}
 
+			  //================ CUSTOMER =================
 		case 4: {
-			system("cls");
+
 			while (true) {
+
+				system("cls");
 				customerColor();
 				cout << "************************************\n";
 				cout << "*      Customer Management        *\n";
 				cout << "************************************\n\n";
 				reset();
-				pink();
-				cout << "**********\n";
-				cout << "*  MENU  *\n";
-				cout << "**********\n";
+
 				cout << "1. Add Record\n";
 				cout << "2. Update Record\n";
 				cout << "3. Delete Record\n";
 				cout << "4. Search Record\n";
 				cout << "5. Display Record\n";
-				cout << "6. Total Purchase\n";
-				cout << "7. Go back to the main menu\n";
-				cout << "**************************************\n";
-
-				cout << "Enter your choice: ";
-				cin >> funtionSelect;
-
-				switch (funtionSelect) {
-				case 1: {
-					addCustomer();
-					break;
-				}
-				case 2: {
-					updateCustomer();
-					break;
-				}
-				case 3: {
-					deleteCustomer();
-					break;
-				}
-				case 4: {
-					searchCustomer();
-					break;
-				}
-				case 5: {
-					displayCustomer();
-					break;
-				}
-
-				default: {
-					cout << "\nInvalid choice! Try again.\n";
-				}
-				}
-				if (funtionSelect == 7) break;
-				cout << "\n\nPress any key to continue...\n";
-				_getch();
-			}
-
-			break;
-		}
-
-		case 5: {
-			system("cls");
-			while (true) {
-				cout << "************************************\n";
-				cout << "*       Employee Management        *\n";
-				cout << "************************************\n\n";
-				cout << "**********\n";
-				cout << "*  MENU  *\n";
-				cout << "**********\n";
-				cout << "1. Add Record\n";
-				cout << "2. Update Record\n";
-				cout << "3. Search Record\n";
-				cout << "4. Delete Record\n";
-				cout << "5. Display All Employee names\n";
-				cout << "6. Go back to the main menu\n";
-				cout << "*************************************\n";
+				cout << "6. Go back\n";
 
 				cout << "Select your Choice: ";
 				cin >> funtionSelect;
 
 				switch (funtionSelect) {
+
+				case 1: {
+					addCustomer();
+					break;
+				}
+
+				case 2: {
+					updateCustomer();
+					break;
+				}
+
+				case 3: {
+					deleteCustomer();
+					break;
+				}
+
+				case 4: {
+					searchCustomer();
+					break;
+				}
+
+				case 5: {
+					displayCustomer();
+					break;
+				}
+
+				case 6: {
+					break;
+				}
+
+				default: {
+					cout << "Invalid Choice...!\n";
+					break;
+				}
+
+				}
+
+				if (funtionSelect == 6) {
+					break;
+				}
+				system("pause");
+			}
+
+			break;
+		}
+
+			  //================ EMPLOYEE =================
+		case 5: {
+
+			while (true) {
+
+				system("cls");
+				cout << "************************************\n";
+				cout << "*       Employee Management        *\n";
+				cout << "************************************\n\n";
+
+				cout << "1. Add Record\n";
+				cout << "2. Update Record\n";
+				cout << "3. Search Record\n";
+				cout << "4. Delete Record\n";
+				cout << "5. Display Record\n";
+				cout << "6. Go back\n";
+
+				cout << "Select your Choice: ";
+				cin >> funtionSelect;
+
+				switch (funtionSelect) {
+
 				case 1: {
 					addEmployee();
 					break;
 				}
-
-
 
 				case 2: {
 					updateEmployee();
 					break;
 				}
 
-
-
 				case 3: {
 					searchEmployee();
 					break;
 				}
-
-
 
 				case 4: {
 					deleteEmployee();
 					break;
 				}
 
-
-
 				case 5: {
 					displayEmployee();
 					break;
 				}
 
-
+				case 6: {
+					break;
+				}
 
 				default: {
-					cout << "Invalid Choice selected...!" << endl;
+					cout << "Invalid Choice...!\n";
+					break;
 				}
+
 				}
+
 				if (funtionSelect == 6) {
 					break;
 				}
-				cout << "Press the any key to continue....." << endl;
-				_getch();
+				system("pause");
 			}
 
 			break;
 		}
 
+			  //================ SUPPLIER =================
 		case 6: {
-			system("cls");
+
 			while (true) {
+
+				system("cls");
 				supplierColor();
 				cout << "************************************\n";
 				cout << "*    Supply Chain Management       *\n";
 				cout << "************************************\n\n";
 				reset();
-				pink();
-				cout << "**********\n";
-				cout << "*  MENU  *\n";
-				cout << "**********\n";
-				reset();
+
 				cout << "1. Add Record\n";
 				cout << "2. Update Record\n";
 				cout << "3. Search Record\n";
 				cout << "4. Delete Record\n";
 				cout << "5. Display Record\n";
-				cout << "6. Total Purchase\n";
-				cout << "7. Go back to the main menu\n";
-				cout << "************************************\n";
+				cout << "6. Go back\n";
 
-				cout << "Enter your choice: ";
+				cout << "Select your Choice: ";
 				cin >> funtionSelect;
 
 				switch (funtionSelect) {
+
 				case 1: {
 					addSupply();
 					break;
 				}
+
 				case 2: {
 					updateSupply();
 					break;
 				}
+
 				case 3: {
-					deleteSupply();
-					break;
-				}
-				case 4: {
 					searchSupply();
 					break;
 				}
+
+				case 4: {
+					deleteSupply();
+					break;
+				}
+
 				case 5: {
 					displaySupply();
 					break;
 				}
-				case 6: {
 
+				case 6: {
 					break;
 				}
+
 				default: {
-					cout << "\nInvalid choice! Try again.\n";
+					cout << "Invalid Choice...!\n";
+					break;
 				}
+
 				}
-				if (funtionSelect == 7) break;
-				cout << "\n\nPress any key to continue...\n";
-				_getch();
-			    }
+
+				if (funtionSelect == 6) {
+					break;
+				}
+				system("pause");
+			}
 
 			break;
-		    }
+		}
+
+		default: {
+			cout << "Invalid main menu choice...!\n";
+			break;
+		}
+
 		}
 	}
+
+	return 0;
+}
+
